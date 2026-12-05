@@ -5,13 +5,19 @@ javascript:(function() {
     const button2 = document.createElement('button');
     const text2 = document.createTextNode('Delete all images');
     const button3 = document.createElement('button');
+    const text3 = document.createTextNode('Rotate h1-h6 by 45°');
+    const buttonclose = document.createElement('button');
     const author = document.createTextNode('Franciszek Glab');
+    const header1 = document.querySelectorAll('h1, h2, h3, h4, h5, h6');
+    let rotation = 0;
 
     div.appendChild(text1);
     div.appendChild(button1);
     div.appendChild(text2);
     div.appendChild(button2);
+    div.appendChild(text3);
     div.appendChild(button3);
+    div.appendChild(buttonclose);
     div.appendChild(author);
     document.body.appendChild(div);
     
@@ -29,15 +35,22 @@ javascript:(function() {
 
     button1.textContent = 'Change';
     button2.textContent = 'Delete';
-    button3.textContent = 'Close';
+    button3.textContent = 'Rotate';
+    buttonclose.textContent = 'Close';
     button1.addEventListener('click', () => {
             document.body.style.backgroundColor = 'white';
     });
     button2.addEventListener('click', () => {
-            for (var i= document.images.length; i -->0;)
+            for (var i= document.images.length; i --> 0;)
                 document.images[i].parentNode.removeChild(document.images[i]);
     });
     button3.addEventListener('click', () => {
+        rotation += 45;
+            for (var i= header1.length; i --> 0;) {
+                header1[i].style.transform = 'rotate(' + rotation + 'deg)';
+            }
+    });
+    buttonclose.addEventListener('click', () => {
             div.remove();
     });
 })();
