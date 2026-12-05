@@ -1,4 +1,4 @@
-javascript:(function() {
+(function() {
     const div = document.createElement('div');
     const button1 = document.createElement('button');
     const text1 = document.createTextNode('Change bgcolor to white');
